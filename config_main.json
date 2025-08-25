@@ -1,0 +1,185 @@
+{
+  "experiment": {
+    "name": "HRM-Evo Default Configuration",
+    "description": "Main configuration file for HRM-Evo experiments",
+    "version": "1.0"
+  },
+  
+  "general": {
+    "mode": "lite",
+    "seed": 1234,
+    "output_csv": "results.csv",
+    "device": "auto",
+    "verbose": false,
+    "enable_visualizations": true,
+    "save_plots": true,
+    "log_detailed_metrics": true
+  },
+  
+  "agents": {
+    "to_run": ["hrm_leanrag", "hrm_classic", "ppo"],
+    "save_models": true,
+    "model_save_dir": "models"
+  },
+  
+  "training_budgets": {
+    "ultra": {
+      "description": "Quick sanity check",
+      "hrm_episodes": 15,
+      "hrm_max_steps": 50,
+      "ppo_rounds": 8,
+      "ppo_steps_per_round": 256
+    },
+    "lite": {
+      "description": "Medium-scale experiment",
+      "hrm_episodes": 30,
+      "hrm_max_steps": 70,
+      "ppo_rounds": 15,
+      "ppo_steps_per_round": 512
+    },
+    "full": {
+      "description": "Full-scale experiment",
+      "hrm_episodes": 50,
+      "hrm_max_steps": 90,
+      "ppo_rounds": 25,
+      "ppo_steps_per_round": 1024
+    },
+    "custom": {
+      "description": "Custom configuration",
+      "hrm_episodes": 40,
+      "hrm_max_steps": 80,
+      "ppo_rounds": 20,
+      "ppo_steps_per_round": 768
+    }
+  },
+  
+  "agent_configs": {
+    "hrm_leanrag": {
+      "architecture": {
+        "d": 24,
+        "decoder_hidden_dim": 32,
+        "h_period": 3,
+        "k_inner": 4
+      },
+      "training": {
+        "lr": 0.01,
+        "ema_decay": 0.9
+      },
+      "retrieval": {
+        "subgraph_min_size": 8,
+        "subgraph_max_size": 20,
+        "expansion_hops": 2
+      },
+      "value_iteration": {
+        "vi_stride": 6,
+        "vi_iterations": 100,
+        "convergence_eps": 1e-8
+      }
+    },
+    
+    "hrm_classic": {
+      "architecture": {
+        "d": 24,
+        "h_period": 3,
+        "k_inner": 4,
+        "top_k": 10
+      },
+      "training": {
+        "lr": 0.01
+      },
+      "value_iteration": {
+        "vi_stride": 6,
+        "vi_iterations": 100,
+        "convergence_eps": 1e-8
+      }
+    },
+    
+    "ppo": {
+      "training": {
+        "lr": 0.001
+      },
+      "hyperparameters": {
+        "clip_ratio": 0.2,
+        "entropy_coeff": 0.01,
+        "value_coeff": 0.5,
+        "gamma": 0.97,
+        "gae_lambda": 0.95
+      },
+      "optimization": {
+        "update_epochs": 4,
+        "batch_size": null
+      }
+    }
+  },
+  
+  "environment": {
+    "grid_size": [7, 7],
+    "gamma": 0.97,
+    "dynamics": {
+      "intended_prob": 0.8,
+      "stay_prob": 0.1,
+      "slip_prob": 0.1
+    },
+    "rewards": {
+      "step_cost": -0.01,
+      "hazard_penalty": -0.2,
+      "goal_reward": 1.0
+    },
+    "layout": {
+      "walls": [[1,1], [1,2], [1,3], [3,5], [4,5]],
+      "hazards": [[2,4], [4,2], [5,4]],
+      "key": [0,6],
+      "door": [3,3],
+      "goal": [6,6],
+      "start": [0,0]
+    }
+  },
+  
+  "visualization": {
+    "decoder_visualization": {
+      "generate_frequency": 5,
+      "save_intermediate": true,
+      "colormap": "viridis"
+    },
+    "thought_graphs": {
+      "generate_frequency": 5,
+      "node_colors": {
+        "anchor": "red",
+        "key": "gold",
+        "door": "brown",
+        "goal": "green",
+        "hazard": "orange",
+        "normal": "lightblue"
+      }
+    },
+    "training_curves": {
+      "save_final": true,
+      "metrics": ["regret", "match", "tvd_model", "tvd_dec"]
+    }
+  },
+  
+  "logging": {
+    "console_level": "INFO",
+    "file_level": "DEBUG",
+    "log_file": "experiment.log",
+    "metrics_to_track": [
+      "regret", "match", "sub_sizes", "plan_diff",
+      "tvd_model", "tvd_dec", "nll", "brier", "ece",
+      "v_error", "hH_norm", "hL_norm"
+    ]
+  },
+  
+  "dashboard": {
+    "auto_launch": false,
+    "default_mode": "combined",
+    "exploration_steps": 50,
+    "figure_size": [16, 10],
+    "save_exploration_data": true
+  },
+  
+  "reproducibility": {
+    "save_config_with_results": true,
+    "save_git_commit": false,
+    "save_environment_info": true
+  }
+}

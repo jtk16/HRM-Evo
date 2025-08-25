@@ -1,0 +1,30 @@
+{
+  "mode": "lite",
+  "seed": 42,
+  "output_csv": "custom_results.csv",
+  "agents_to_run": ["hrm_leanrag", "hrm_classic", "ppo"],
+  "device": "auto",
+  "enable_visualizations": true,
+  "save_plots": true,
+  "verbose": true,
+  "budgets": {
+    "ultra": {
+      "hrm_episodes": 15,
+      "hrm_max_steps": 50,
+      "ppo_rounds": 8,
+      "ppo_steps_per_round": 256
+    },
+    "lite": {
+      "hrm_episodes": 30,
+      "hrm_max_steps": 70,
+      "ppo_rounds": 15,
+      "ppo_steps_per_round": 512
+    },
+    "full": {
+      "hrm_episodes": 50,
+      "hrm_max_steps": 90,
+      "ppo_rounds": 25,
+      "ppo_steps_per_round": 1024
+    }
+  }
+}

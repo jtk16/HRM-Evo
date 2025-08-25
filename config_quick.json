@@ -1,0 +1,50 @@
+{
+  "experiment": {
+    "name": "Quick Test Configuration",
+    "description": "Fast configuration for testing and debugging"
+  },
+  
+  "general": {
+    "mode": "ultra",
+    "seed": 42,
+    "output_csv": "quick_results.csv",
+    "device": "auto",
+    "verbose": true,
+    "enable_visualizations": false,
+    "save_plots": false
+  },
+  
+  "agents": {
+    "to_run": ["hrm_leanrag"],
+    "save_models": true
+  },
+  
+  "training_budgets": {
+    "ultra": {
+      "hrm_episodes": 5,
+      "hrm_max_steps": 25,
+      "ppo_rounds": 3,
+      "ppo_steps_per_round": 128
+    }
+  },
+  
+  "agent_configs": {
+    "hrm_leanrag": {
+      "architecture": {
+        "d": 16,
+        "h_period": 2
+      },
+      "training": {
+        "lr": 0.02
+      },
+      "value_iteration": {
+        "vi_iterations": 50
+      }
+    }
+  },
+  
+  "dashboard": {
+    "auto_launch": true,
+    "exploration_steps": 20
+  }
+}
